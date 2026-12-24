@@ -29,55 +29,17 @@ export default {
 };
 
 function forbiddenPage() {
-  const html = `<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>403 Forbidden</title>
-<style>
-  body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f5f5f5;color:#333}
-  .box{text-align:center}
-  h1{font-size:72px;margin:0;color:#e74c3c}
-  p{font-size:18px;color:#666}
-</style>
-</head>
-<body>
-  <div class="box">
-    <h1>403</h1>
-    <p>禁止访问该目录</p>
-  </div>
-</body>
-</html>`;
-
-  return new Response(html, {
+  const body = `403 Forbidden\n\n禁止访问该目录\n`;
+  return new Response(body, {
     status: 403,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }
 
 function notFoundPage() {
-  const html = `<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>404 Not Found</title>
-<style>
-  body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;background:#f5f5f5;color:#333}
-  .box{text-align:center}
-  h1{font-size:72px;margin:0;color:#3498db}
-  p{font-size:18px;color:#666}
-</style>
-</head>
-<body>
-  <div class="box">
-    <h1>404</h1>
-    <p>文件不存在</p>
-  </div>
-</body>
-</html>`;
-
-  return new Response(html, {
+  const body = `404 Not Found\n\n文件不存在\n`;
+  return new Response(body, {
     status: 404,
-    headers: { "Content-Type": "text/html; charset=utf-8" },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 }
